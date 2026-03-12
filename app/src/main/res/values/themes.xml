@@ -1,8 +1,17 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.Quiz" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- Color palette -->
+        <item name="colorPrimary">@color/quiz_primary</item>
+        <item name="colorPrimaryContainer">@color/quiz_surface</item>
+        <item name="colorSecondary">@color/quiz_primary_dark</item>
+        <item name="colorSecondaryContainer">@color/quiz_surface</item>
+        <item name="colorSurface">@color/quiz_surface</item>
+
+        <item name="android:windowBackground">@color/quiz_background</item>
+        <item name="android:textColor">@color/quiz_on_background</item>
+
+        <!-- Shape and typography tweaks can be added here if needed -->
     </style>
 
     <style name="Theme.Quiz" parent="Base.Theme.Quiz" />

@@ -1,3 +1,44 @@
 <resources>
-    <string name="app_name">Quiz</string>
+    <string name="app_name">Android Quiz</string>
+
+    <!-- Menu -->
+    <string name="menu_start_quiz">Начать викторину</string>
+    <string name="menu_history">История</string>
+    <string name="menu_auth">Вход / Регистрация</string>
+    <string name="menu_logout">Выход</string>
+    <string name="menu_user">Пользователь: %1$s</string>
+    <string name="menu_difficulty">Сложность: %1$s</string>
+    <string name="difficulty_easy">Лёгкая</string>
+    <string name="difficulty_medium">Средняя</string>
+    <string name="difficulty_hard">Сложная</string>
+    <string name="menu_difficulty_sample">Сложность: Средняя</string>
+
+    <!-- Question -->
+    <string name="question_hint">Подсказка</string>
+    <string name="timer_seconds">%1$d c</string>
+
+    <!-- Result -->
+    <string name="result_score">Результат: %1$d / %2$d</string>
+    <string name="result_difficulty">Сложность: %1$s</string>
+    <string name="result_retry">Пройти ещё раз</string>
+    <string name="result_menu">В меню</string>
+
+    <!-- History -->
+    <string name="history_title">История прохождений</string>
+    <string name="history_empty">История пока пуста</string>
+    <string name="history_requires_login">Войдите, чтобы просмотреть историю</string>
+    <string name="history_item_score">%1$d / %2$d</string>
+    <string name="history_item_details">%1$s · %2$s</string>
+
+    <!-- Auth -->
+    <string name="auth_title">Аккаунт</string>
+    <string name="auth_login">Логин</string>
+    <string name="auth_password">Пароль</string>
+    <string name="auth_login_button">Войти</string>
+    <string name="auth_register_button">Зарегистрироваться</string>
+    <string name="auth_back">Назад</string>
+    <string name="auth_error_invalid_input">Введите логин и пароль</string>
+    <string name="auth_error_user_not_found">Пользователь не найден</string>
+    <string name="auth_error_wrong_password">Неверный пароль</string>
+    <string name="auth_error_user_exists">Пользователь уже существует</string>
 </resources>
