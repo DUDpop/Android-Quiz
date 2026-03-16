@@ -76,11 +76,18 @@ class QuestionFragment : Fragment() {
 
         question.options.forEachIndexed { index, option ->
             optionButtons[index].text = option.text
+            optionButtons[index].isEnabled = true
+            optionButtons[index].isClickable = true
+            setAnswerBackground(optionButtons[index], R.drawable.bg_answer_default)
             optionButtons[index].setOnClickListener {
+                val correctIndex = question.options.indexOfFirst { it.id == question.correctOptionId }
+                val correctButton = optionButtons.getOrNull(correctIndex)
                 handleAnswer(
-                    button = optionButtons[index],
+                    selectedButton = optionButtons[index],
                     selectedOptionId = option.id,
                     correctOptionId = question.correctOptionId,
+                    correctButton = correctButton,
+                    allOptionButtons = optionButtons,
                     onAnswered = {
                         val result = QuestionResult(
                             questionId = question.id,
@@ -134,23 +141,30 @@ class QuestionFragment : Fragment() {
     }
 
     private fun handleAnswer(
-        button: Button,
+        selectedButton: Button,
         selectedOptionId: Int,
         correctOptionId: Int,
+        correctButton: Button?,
+        allOptionButtons: List<Button>,
         onAnswered: () -> Unit
     ) {
         timer?.cancel()
 
         val isCorrect = selectedOptionId == correctOptionId
+        allOptionButtons.forEach { it.isClickable = false }
+
         if (isCorrect) {
-            animateButton(button, true)
+            animateButton(selectedButton, true)
         } else {
-            animateButton(button, false)
+            // selected = red
+            animateButton(selectedButton, false)
+            // correct = green
+            correctButton?.let { setAnswerBackground(it, R.drawable.bg_answer_correct) }
             vibrate()
         }
         playTone(isCorrect)
 
-        button.postDelayed({
+        selectedButton.postDelayed({
             onAnswered()
         }, 600)
     }
@@ -162,6 +176,12 @@ class QuestionFragment : Fragment() {
         } else {
             parentFragmentManager
                 .beginTransaction()
+                .setCustomAnimations(
+                    R.anim.slide_in_right,
+                    R.anim.slide_out_left,
+                    R.anim.slide_in_left,
+                    R.anim.slide_out_right
+                )
                 .replace(R.id.fragment_container, newInstance())
                 .commit()
         }
@@ -204,9 +224,17 @@ class QuestionFragment : Fragment() {
             scaleDownX.start()
             scaleDownY.start()
         }, 150)
-        button.setBackgroundResource(
+        setAnswerBackground(
+            button,
             if (correct) R.drawable.bg_answer_correct else R.drawable.bg_answer_wrong
         )
+    }
+
+    private fun setAnswerBackground(button: Button, drawableRes: Int) {
+        // Material theme may apply backgroundTint (purple) and override custom drawables.
+        button.backgroundTintList = null
+        button.backgroundTintMode = null
+        button.setBackgroundResource(drawableRes)
     }
 
     companion object {

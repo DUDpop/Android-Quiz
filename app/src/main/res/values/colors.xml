@@ -5,6 +5,7 @@
     <color name="quiz_beige">#FFFFFF</color>
     <color name="quiz_light">#F6F7FB</color>
     <color name="quiz_orange_brown">#EF4444</color>
+    <color name="quiz_green">#22C55E</color>
 
     <!-- Semantic colors -->
     <color name="quiz_primary">#5B5FEF</color>

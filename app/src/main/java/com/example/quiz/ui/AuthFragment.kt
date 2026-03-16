@@ -12,8 +12,8 @@ import com.example.quiz.QuizNavigator
 import com.example.quiz.R
 import com.example.quiz.model.Difficulty
 import com.example.quiz.model.User
-import com.example.quiz.storage.AuthStorage
 import com.google.android.material.textfield.TextInputEditText
+import com.example.quiz.storage.AuthStorage
 
 class AuthFragment : Fragment() {
 

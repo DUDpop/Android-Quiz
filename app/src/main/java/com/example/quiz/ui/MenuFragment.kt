@@ -79,11 +79,28 @@ class MenuFragment : Fragment() {
         logoutButton.visibility = if (loggedIn) View.VISIBLE else View.GONE
 
         startButton.setOnClickListener {
-            navigator?.startQuiz()
+            val controller = navigator?.getQuizController() ?: return@setOnClickListener
+            startButton.isEnabled = false
+            startButton.text = getString(R.string.menu_loading_quiz)
+            controller.loadQuestionsFromFirebase(controller.currentDifficulty) { success ->
+                if (success) {
+                    controller.startNewQuiz()
+                    navigator?.startQuiz()
+                } else {
+                    startButton.isEnabled = true
+                    startButton.text = getString(R.string.menu_start_quiz)
+                }
+            }
         }
 
         historyButton.setOnClickListener {
             parentFragmentManager.beginTransaction()
+                .setCustomAnimations(
+                    R.anim.slide_in_right,
+                    R.anim.slide_out_left,
+                    R.anim.slide_in_left,
+                    R.anim.slide_out_right
+                )
                 .replace(R.id.fragment_container, HistoryFragment.newInstance())
                 .addToBackStack(null)
                 .commit()
@@ -91,6 +108,12 @@ class MenuFragment : Fragment() {
 
         authButton.setOnClickListener {
             parentFragmentManager.beginTransaction()
+                .setCustomAnimations(
+                    R.anim.slide_in_right,
+                    R.anim.slide_out_left,
+                    R.anim.slide_in_left,
+                    R.anim.slide_out_right
+                )
                 .replace(R.id.fragment_container, AuthFragment.newInstance())
                 .addToBackStack(null)
                 .commit()

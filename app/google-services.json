@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "444034154265",
+    "firebase_url": "https://quiz-7956b-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "quiz-7956b",
+    "storage_bucket": "quiz-7956b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:444034154265:android:53b442bc2e47efd3fb0f88",
+        "android_client_info": {
+          "package_name": "com.example.quiz"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAhVGInhX1wgH7Ry6Md4DUbPg-E3k8LXhQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

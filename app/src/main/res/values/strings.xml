@@ -6,6 +6,7 @@
     <string name="menu_history">История</string>
     <string name="menu_auth">Вход / Регистрация</string>
     <string name="menu_logout">Выход</string>
+    <string name="menu_loading_quiz">Загрузка…</string>
     <string name="menu_user">Пользователь: %1$s</string>
     <string name="menu_difficulty">Сложность: %1$s</string>
     <string name="difficulty_easy">Лёгкая</string>
@@ -16,6 +17,9 @@
     <!-- Question -->
     <string name="question_hint">Подсказка</string>
     <string name="timer_seconds">%1$d c</string>
+    <string name="answer_correct">Верно!</string>
+    <string name="answer_wrong">Неверно</string>
+    <string name="answer_wrong_with_correct">Неверно. Правильный ответ: %1$s</string>
 
     <!-- Result -->
     <string name="result_score">Результат: %1$d / %2$d</string>

@@ -15,6 +15,10 @@ class MainActivity : AppCompatActivity(), QuizNavigator {
         if (savedInstanceState == null) {
             supportFragmentManager
                 .beginTransaction()
+                .setCustomAnimations(
+                    R.anim.fade_in,
+                    R.anim.fade_out
+                )
                 .replace(R.id.fragment_container, MenuFragment.newInstance())
                 .commit()
         }
@@ -23,6 +27,12 @@ class MainActivity : AppCompatActivity(), QuizNavigator {
     override fun openMenu() {
         supportFragmentManager
             .beginTransaction()
+            .setCustomAnimations(
+                R.anim.slide_in_left,
+                R.anim.slide_out_right,
+                R.anim.slide_in_right,
+                R.anim.slide_out_left
+            )
             .replace(R.id.fragment_container, MenuFragment.newInstance())
             .commit()
     }
@@ -31,14 +41,28 @@ class MainActivity : AppCompatActivity(), QuizNavigator {
         quizController.startNewQuiz()
         supportFragmentManager
             .beginTransaction()
+            .setCustomAnimations(
+                R.anim.slide_in_right,
+                R.anim.slide_out_left,
+                R.anim.slide_in_left,
+                R.anim.slide_out_right
+            )
             .replace(R.id.fragment_container, com.example.quiz.ui.QuestionFragment.newInstance())
+            .addToBackStack(null)
             .commit()
     }
 
     override fun openResults() {
         supportFragmentManager
             .beginTransaction()
+            .setCustomAnimations(
+                R.anim.fade_in,
+                R.anim.fade_out,
+                R.anim.fade_in,
+                R.anim.fade_out
+            )
             .replace(R.id.fragment_container, com.example.quiz.ui.ResultFragment.newInstance())
+            .addToBackStack(null)
             .commit()
     }
 
